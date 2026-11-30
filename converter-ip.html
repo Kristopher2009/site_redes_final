@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Converta endereços IPv4 e IPv6 em binário, hexadecimal e outras representações.">
+    <link rel="stylesheet" href="style.css">
+    <title>Conversor IP | Redes em camadas</title>
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="index.html">REDES <span>/ EM CAMADAS</span></a>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="corporativas.html">Redes corporativas</a>
+            <a href="industriais.html">Redes industriais</a>
+            <a href="converter-ip.html" aria-current="page">Conversor IP</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+        <section class="abertura">
+            <p class="rotulo">Ferramenta de rede</p>
+            <h1>Conversor universal <strong>de IP.</strong></h1>
+            <p>Digite um IPv4 decimal, binário ou hexadecimal, ou um endereço IPv6.</p>
+        </section>
+
+        <section class="secao conversor">
+            <form id="ipForm" class="conversor-form">
+                <label for="ipInput">Endereço IP</label>
+                <input id="ipInput" type="text" placeholder="Ex.: 192.168.0.1, 0xC0A80001 ou 2001:db8::1" autocomplete="off">
+                <button type="submit">Converter</button>
+            </form>
+            <p id="ipStatus" class="ip-status" aria-live="polite"></p>
+            <div class="conversor-resultados">
+                <article><h3>Formato detectado</h3><output id="ipTipo">—</output></article>
+                <article><h3>Decimal pontuado</h3><output id="ipDecimal">—</output></article>
+                <article><h3>Binário</h3><output id="ipBinario">—</output></article>
+                <article><h3>Hexadecimal</h3><output id="ipHex">—</output></article>
+                <article><h3>Inteiro de 32 bits</h3><output id="ipInteiro">—</output></article>
+                <article><h3>Octal</h3><output id="ipOctal">—</output></article>
+                <article><h3>IPv6 completo</h3><output id="ipCompleto">—</output></article>
+                <article><h3>IPv6 comprimido</h3><output id="ipComprimido">—</output></article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>REDES / EM CAMADAS</p>
+        <p>Material introdutório. Consulte as normas e especificações dos fabricantes ao projetar uma rede.</p>
+    </footer>
+
+    <script>
+        const camposIP = ["ipTipo", "ipDecimal", "ipBinario", "ipHex", "ipInteiro", "ipOctal", "ipCompleto", "ipComprimido"];
+
+        function converterIP(endereco) {
+            const ipv4 = valor => {
+                if (/^0x[\da-f]{1,8}$/i.test(valor)) {
+                    const numero = BigInt(valor);
+                    return [24n, 16n, 8n, 0n].map(shift => Number(numero >> shift & 255n));
+                }
+                if (/^[01]{32}$/.test(valor)) return valor.match(/.{8}/g).map(bits => parseInt(bits, 2));
+                const grupos = valor.split(".");
+                if (grupos.length !== 4) return null;
+                if (grupos.every(grupo => /^[01]{8}$/.test(grupo))) return grupos.map(bits => parseInt(bits, 2));
+                if (!grupos.every(grupo => /^\d{1,3}$/.test(grupo) && Number(grupo) <= 255)) return null;
+                return grupos.map(Number);
+            };
+            const ipv6 = valor => {
+                const partes = valor.split("::");
+                if (partes.length > 2) return null;
+                const esquerda = partes[0] ? partes[0].split(":") : [];
+                const direita = partes.length === 2 && partes[1] ? partes[1].split(":") : [];
+                const faltam = 8 - esquerda.length - direita.length;
+                if (partes.length === 1 && faltam !== 0 || partes.length === 2 && faltam < 1) return null;
+                const grupos = [...esquerda, ...Array(Math.max(0, faltam)).fill("0"), ...direita];
+                if (grupos.length !== 8 || grupos.some(grupo => !/^[\da-f]{1,4}$/i.test(grupo))) return null;
+                return grupos.map(grupo => parseInt(grupo, 16));
+            };
+            const comprimir = grupos => {
+                let inicio = -1, tamanho = 1;
+                for (let i = 0; i < 8;) {
+                    if (grupos[i] !== 0) { i++; continue; }
+                    let fim = i;
+                    while (fim < 8 && grupos[fim] === 0) fim++;
+                    if (fim - i > tamanho) { inicio = i; tamanho = fim - i; }
+                    i = fim;
+                }
+                if (inicio < 0) return grupos.map(grupo => grupo.toString(16)).join(":");
+                return grupos.slice(0, inicio).map(grupo => grupo.toString(16)).join(":") + "::" +
+                    grupos.slice(inicio + tamanho).map(grupo => grupo.toString(16)).join(":");
+            };
+
+            const texto = endereco.trim();
+            if (texto.includes(":")) {
+                const grupos = ipv6(texto);
+                if (!grupos) return null;
+                const completos = grupos.map(grupo => grupo.toString(16).padStart(4, "0"));
+                return ["IPv6", "—", grupos.map(grupo => grupo.toString(2).padStart(16, "0")).join(":"), "0x" + completos.join("").toUpperCase(), "—", "—", completos.join(":"), comprimir(grupos)];
+            }
+
+            let grupos = ipv4(texto);
+            if (!grupos && /^\d+$/.test(texto) && BigInt(texto) <= 4294967295n) {
+                const numero = BigInt(texto);
+                grupos = [24n, 16n, 8n, 0n].map(shift => Number(numero >> shift & 255n));
+            }
+            if (!grupos) return null;
+            const numero = grupos.reduce((total, grupo) => total * 256n + BigInt(grupo), 0n);
+            return ["IPv4", grupos.join("."), grupos.map(grupo => grupo.toString(2).padStart(8, "0")).join("."), "0x" + numero.toString(16).padStart(8, "0").toUpperCase(), numero.toString(), grupos.map(grupo => grupo.toString(8).padStart(3, "0")).join("."), "—", "—"];
+        }
+
+        document.getElementById("ipForm").addEventListener("submit", evento => {
+            evento.preventDefault();
+            const resultado = converterIP(document.getElementById("ipInput").value);
+            document.getElementById("ipStatus").textContent = resultado ? "" : "Endereço IP inválido.";
+            camposIP.forEach((id, indice) => document.getElementById(id).textContent = resultado ? resultado[indice] : "—");
+        });
+    </script>
+</body>
+</html>
