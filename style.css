@@ -132,7 +132,7 @@ h2 {
 .cartao a:hover { text-decoration: underline; }
 .contato-cartao .rotulo { margin-bottom: 6px; }
 .contato-valor, .contato-link { overflow-wrap: anywhere; }
-.contato-valor { margin-bottom: 0; font-weight: bold; }
+.contato-valor { margin-bottom: 0; color: var(--blue); font-weight: bold; }
 .contato-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fundamentos .cartoes { grid-template-columns: repeat(3, 1fr); }
 .fundamentos .cartoes > article { padding: 18px 16px 0; border-top: 1px solid var(--line); }
