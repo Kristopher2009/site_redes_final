@@ -70,6 +70,23 @@
                         </details>
                     </article>
                     <article class="item">
+                        <img class="imagem-rede" src="fotos%20site/modbus%20tcp.jpg" alt="Imagem ilustrativa de Modbus TCP" loading="lazy" decoding="async">
+                        <p class="fonte-imagem">Retirado de: <a href="https://www.evermotionsolutions.com/en/technologies/modbus-tcp-ip" target="_blank" rel="noopener noreferrer">Ever Motion Solutions</a></p>
+                        <h3>Modbus TCP</h3>
+                        <p>Modbus TCP transporta mensagens Modbus por redes Ethernet usando TCP/IP. É comum na comunicação entre CLPs, equipamentos de medição e sistemas de supervisão.</p>
+                        <p>Um cliente solicita a leitura ou escrita de bobinas e registradores, e o servidor responde com os dados ou o resultado da operação.</p>
+                        <p class="dado">É simples de integrar com equipamentos compatíveis; o tempo de resposta depende da rede, dos dispositivos e da aplicação.</p>
+                        <details class="detalhes-tecnicos">
+                            <summary>Detalhes técnicos</summary>
+                            <dl>
+                                <div><dt>Cabeamento</dt><dd>Usa Ethernet sobre par trançado, normalmente Cat5e ou Cat6 com conectores RJ45, e também pode usar fibra óptica. A topologia costuma ser estrela com switches; em Ethernet de cobre, cada segmento pode ter até 100 m.</dd></div>
+                                <div><dt>Sinais elétricos</dt><dd>Segue os padrões Ethernet IEEE 802.3, como 100BASE-TX ou 1000BASE-T. A comunicação é full-duplex; a alimentação dos equipamentos normalmente é separada do cabo de dados.</dd></div>
+                                <div><dt>Comunicação</dt><dd>Usa TCP, normalmente na porta 502, no modelo cliente-servidor. A mensagem inclui o cabeçalho MBAP (identificador de transação, protocolo, comprimento e identificador da unidade) e a PDU Modbus, com código de função e dados. Diferentemente do Modbus RTU, não inclui CRC-16 no quadro.</dd></div>
+                                <div><dt>Desempenho</dt><dd>As taxas comuns são 100 Mb/s e 1 Gb/s; a latência e o ciclo de atualização dependem da carga da rede, dos dispositivos e da quantidade de solicitações. Não é determinístico por si só, sendo usado principalmente em supervisão, monitoramento e controle que tolera os tempos de resposta da rede.</dd></div>
+                            </dl>
+                        </details>
+                    </article>
+                    <article class="item">
                         <img class="imagem-rede" src="fotos%20site/ether_cat.jpg" alt="Imagem ilustrativa de EtherCAT" loading="lazy" decoding="async">
                         <p class="fonte-imagem">Retirado de: <a href="https://www.udemy.com/course/rede-ethercat-comunicacao-industrial-em-tempo-real/" target="_blank" rel="noopener noreferrer">Udemy</a></p>
                         <h3>EtherCAT</h3>
