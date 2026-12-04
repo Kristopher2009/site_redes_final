@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pesquisa sobre o protocolo Modbus RTU em redes industriais.">
+    <link rel="stylesheet" href="style.css">
+    <title>Modbus RTU | Redes em camadas</title>
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="index.html">REDES <span>/ EM CAMADAS</span></a>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="corporativas.html">Redes corporativas</a>
+            <a href="industriais.html">Redes industriais</a>
+            <a href="modbus-rtu.html" aria-current="page">Modbus RTU</a>
+            <a href="converter-ip.html">Conversor IP</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+        <section class="abertura pesquisa-abertura">
+            <p class="rotulo">Pesquisa técnica</p>
+            <h1>Modbus RTU <strong>nas redes industriais.</strong></h1>
+            <p>Uma comunicação serial mestre-escravo utilizada em controladores, medidores, acionamentos e sistemas de supervisão.</p>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Visão geral</p>
+            <h2>O que é Modbus RTU?</h2>
+            <div class="pesquisa-destaques">
+                <article>
+                    <span>01</span>
+                    <h3>Protocolo aberto</h3>
+                    <p>O Modbus usa regras públicas que permitem a comunicação entre equipamentos de diferentes fabricantes.</p>
+                </article>
+                <article>
+                    <span>02</span>
+                    <h3>Mestre-escravo</h3>
+                    <p>O mestre inicia uma solicitação. Cada escravo responde somente quando recebe o seu endereço.</p>
+                </article>
+                <article>
+                    <span>03</span>
+                    <h3>Formato serial binário</h3>
+                    <p>Os dados são transmitidos em formato RTU compacto, com endereço, função, dados e verificação CRC-16.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Objetivo da pesquisa</p>
+            <h2>Da infraestrutura física à aplicação</h2>
+            <p class="introducao-exemplo">A análise reúne o meio físico, os níveis elétricos, o acesso ao barramento, o enquadramento das mensagens e o modelo de dados utilizado por dispositivos industriais. Também compara o modo RTU com o Modbus ASCII e considera segurança, desempenho e operação no chão de fábrica.</p>
+            <div class="lista">
+                <article class="item">
+                    <h3>Escopo físico e elétrico</h3>
+                    <p>Cabo, conectores, topologias, terminação, polarização, blindagem, alimentação e proteção contra ruído.</p>
+                </article>
+                <article class="item">
+                    <h3>Escopo digital e operacional</h3>
+                    <p>Endereçamento mestre-escravo, quadros, CRC-16, registradores, funções, exceções, tempo de ciclo e mitigação de riscos.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Arquitetura</p>
+            <h2>Como os equipamentos se comunicam</h2>
+            <div class="pesquisa-fluxo" aria-label="Fluxo de uma comunicação Modbus RTU">
+                <article>
+                    <span>1</span>
+                    <h3>Mestre</h3>
+                    <p>CLP ou sistema supervisório monta a solicitação.</p>
+                </article>
+                <p class="pesquisa-seta" aria-hidden="true">→</p>
+                <article>
+                    <span>2</span>
+                    <h3>Barramento serial</h3>
+                    <p>Os dados percorrem RS-485 ou outra interface serial.</p>
+                </article>
+                <p class="pesquisa-seta" aria-hidden="true">→</p>
+                <article>
+                    <span>3</span>
+                    <h3>Escravo</h3>
+                    <p>Sensor, medidor ou acionamento valida o endereço e responde.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Estrutura da mensagem</p>
+            <h2>Partes de um quadro RTU</h2>
+            <div class="quadro-rtu" aria-label="Estrutura do quadro Modbus RTU">
+                <div><strong>Endereço</strong><span>1 byte</span></div>
+                <div><strong>Função</strong><span>1 byte</span></div>
+                <div><strong>Dados</strong><span>Até 252 bytes</span></div>
+                <div><strong>CRC-16</strong><span>2 bytes</span></div>
+            </div>
+            <p class="texto-apoio">A Unidade de Dados do Protocolo — PDU — contém o código de função e os dados. A Unidade de Dados da Aplicação — ADU — acrescenta o endereço do escravo e o CRC-16. O tamanho máximo típico é 256 bytes.</p>
+            <details class="detalhes-tecnicos pesquisa-detalhes">
+                <summary>Sincronismo e delimitação dos quadros</summary>
+                <dl>
+                    <div><dt>Codificação binária</dt><dd>O RTU transmite bytes diretamente, sem converter cada byte em caracteres ASCII legíveis.</dd></div>
+                    <div><dt>Tempo de silêncio t<sub>3,5</sub></dt><dd>Um intervalo de pelo menos 3,5 tempos de caractere marca o início e o fim de um quadro.</dd></div>
+                    <div><dt>Tempo entre bytes t<sub>1,5</sub></dt><dd>Bytes consecutivos não devem ficar separados por mais de 1,5 tempo de caractere.</dd></div>
+                    <div><dt>Endereçamento</dt><dd>Os escravos válidos usam os endereços 1 a 247. O endereço 0 é reservado para broadcast e não recebe resposta.</dd></div>
+                </dl>
+            </details>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Meio físico</p>
+            <h2>RS-485 no barramento industrial</h2>
+            <div class="cartoes pesquisa-cartoes">
+                <article class="cartao">
+                    <h3>Cabeamento e topologia</h3>
+                    <p>Usa cabo de par trançado blindado STP, com impedância característica nominal de 120 Ω. O padrão recomendado é o barramento linear multiponto, sem derivações longas ou stubs.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Sinal diferencial</h3>
+                    <p>As linhas A/B transportam o sinal diferencial. O limiar típico de recepção é ±200 mV, aumentando a imunidade ao ruído da instalação industrial.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Conectores padronizados</h3>
+                    <p>Bornes de 2 ou 3 vias podem identificar A, B e GND. Também são comuns o conector D-Sub de 9 pinos e o RJ45, conforme o equipamento.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Instalação</h3>
+                    <p>A alimentação externa do barramento deve ser separada do sinal, com blindagem aterrada em um ponto e isolamento galvânico quando necessário.</p>
+                </article>
+            </div>
+            <details class="detalhes-tecnicos pesquisa-detalhes">
+                <summary>Comparação entre RS-485 e RS-232</summary>
+                <dl>
+                    <div><dt>RS-485</dt><dd>Comunicação diferencial em barramento multiponto. No modo half-duplex de 2 fios, os nós alternam transmissão e recepção nas linhas A/B.</dd></div>
+                    <div><dt>RS-232</dt><dd>Comunicação ponto a ponto baseada em tensões referenciadas ao terra. É usada em alguns enlaces, mas não oferece a topologia multiponto nativa do RS-485.</dd></div>
+                    <div><dt>Terminação</dt><dd>Colocam-se resistores de 120 Ω nas duas extremidades para reduzir reflexões. A resistência efetiva depende da topologia e das recomendações do fabricante.</dd></div>
+                    <div><dt>Polarização</dt><dd>Resistores de bias deixam o barramento em nível definido quando todos os dispositivos estão em estado ocioso.</dd></div>
+                </dl>
+            </details>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Funções e dados</p>
+            <h2>O que o mestre pode acessar</h2>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Tipo Modbus</th><th>Tamanho</th><th>Acesso</th><th>Uso típico</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Coils</td><td>1 bit</td><td>Leitura e escrita</td><td>Saídas digitais e estados comandáveis</td></tr>
+                        <tr><td>Discrete Inputs</td><td>1 bit</td><td>Somente leitura</td><td>Entradas digitais do dispositivo</td></tr>
+                        <tr><td>Input Registers</td><td>16 bits</td><td>Somente leitura</td><td>Medidas e estados fornecidos pelo escravo</td></tr>
+                        <tr><td>Holding Registers</td><td>16 bits</td><td>Leitura e escrita</td><td>Configurações, setpoints e dados atuais</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="lista funcoes-modbus">
+                <article class="item">
+                    <h3>Leitura de entradas</h3>
+                    <p><strong>Coils (0x):</strong> estados digitais comandáveis. <strong>Discrete Inputs (1x):</strong> estados digitais de entrada.</p>
+                </article>
+                <article class="item">
+                    <h3>Leitura e escrita de registros</h3>
+                    <p><strong>Holding registers (4x):</strong> dados configuráveis. <strong>Input registers (3x):</strong> valores de leitura.</p>
+                </article>
+            </div>
+            <details class="detalhes-tecnicos pesquisa-detalhes">
+                <summary>Exemplos de códigos de função</summary>
+                <dl>
+                    <div><dt>01</dt><dd>Leitura de estados de coils.</dd></div>
+                    <div><dt>02</dt><dd>Leitura de inputs discretos.</dd></div>
+                    <div><dt>03</dt><dd>Leitura de holding registers.</dd></div>
+                    <div><dt>04</dt><dd>Leitura de input registers.</dd></div>
+                    <div><dt>05 e 06</dt><dd>Escrita de um coil ou registro único.</dd></div>
+                    <div><dt>15 e 16</dt><dd>Escrita de múltiplos coils ou registros.</dd></div>
+                </dl>
+            </details>
+            <details class="detalhes-tecnicos pesquisa-detalhes">
+                <summary>Endereçamento 0-based e 1-based</summary>
+                <dl>
+                    <div><dt>Endereço de protocolo</dt><dd>O endereço transmitido no quadro usa base zero em várias referências técnicas.</dd></div>
+                    <div><dt>Endereço lógico</dt><dd>Interfaces de supervisão podem apresentar endereços iniciando em 1, formando a convenção 30001 ou 40001.</dd></div>
+                    <div><dt>Boas práticas</dt><dd>Verifique o offset, o tipo de dados e a documentação do fabricante antes de configurar o mestre.</dd></div>
+                </dl>
+            </details>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Tipos avançados</p>
+            <h2>Dados maiores que 16 bits</h2>
+            <div class="cartoes pesquisa-cartoes">
+                <article class="cartao">
+                    <h3>Inteiros de 32 bits</h3>
+                    <p>Valores longos são divididos em dois Holding Registers consecutivos. A ordem dos bits e dos bytes depende da implementação do dispositivo.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Ponto flutuante</h3>
+                    <p>Um float IEEE 754 ocupa dois registros de 16 bits. O significado dos pares depende da combinação entre big/little-endian e word swap.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Combinações de ordem</h3>
+                    <p>Há padrões como byte swap, word swap e o formato byte/word invertido. A confirmação com o fabricante evita valores incorretos.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Diagnóstico</h3>
+                    <p>Teste primeiro um valor conhecido e compare a representação hexadecimal dos dois registradores antes de ativar cálculos da aplicação.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Integridade e exceções</p>
+            <h2>CRC-16 e tratamento de erros</h2>
+            <div class="lista">
+                <article class="item">
+                    <h3>Verificação CRC-16</h3>
+                    <p>O CRC verifica a integridade de todo o quadro. Seus dois bytes são transmitidos em ordem little-endian, isto é, o byte menos significativo primeiro.</p>
+                </article>
+                <article class="item">
+                    <h3>Respostas de exceção</h3>
+                    <p>Quando o escravo rejeita uma solicitação, o código de função é somado ao valor 0x80. A seguir, é enviado um byte de código de exceção.</p>
+                </article>
+            </div>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Código</th><th>Significado</th><th>Possível causa</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>01</td><td>Função ilegal</td><td>A função não é aceita pelo escravo</td></tr>
+                        <tr><td>02</td><td>Endereço ilegal</td><td>Registro ou coil solicitado não existe</td></tr>
+                        <tr><td>03</td><td>Valor ilegal</td><td>Quantidade ou conteúdo está fora dos limites</td></tr>
+                        <tr><td>04</td><td>Falha do escravo</td><td>Erro interno durante o processamento</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Desempenho</p>
+            <h2>Limites e aplicação</h2>
+            <div class="passos pesquisa-limites">
+                <article class="passo">
+                    <span>Velocidade</span>
+                    <h3>9600 a 115200 b/s</h3>
+                    <p>9600 e 19200 b/s são opções comuns. Taxas maiores reduzem o alcance do barramento.</p>
+                </article>
+                <article class="passo">
+                    <span>Distância</span>
+                    <h3>Até cerca de 1200 m</h3>
+                    <p>Em 9600 b/s o alcance pode chegar a aproximadamente 1200 m, conforme cabo e instalação.</p>
+                </article>
+                <article class="passo">
+                    <span>Endereçamento</span>
+                    <h3>247 endereços</h3>
+                    <p>Até 32 cargas unitárias por segmento são admitidas sem repetidor. Repetidores podem ampliar a rede.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Configuração serial</p>
+            <h2>Parâmetros da comunicação UART</h2>
+            <p class="introducao-exemplo">Mestre e escravos devem usar exatamente os mesmos parâmetros de comunicação. O equipamento pode funcionar fisicamente, mas permanecer silencioso se houver diferença em qualquer campo de configuração.</p>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Parâmetro</th><th>Opções comuns</th><th>Papel na comunicação</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Baud rate</td><td>9.600 bps a 115.200 bps</td><td>Define quantos bits são transmitidos por segundo e deve ser igual em todos os nós.</td></tr>
+                        <tr><td>Data bits</td><td>8 bits</td><td>Representa cada byte Modbus transmitido pela UART.</td></tr>
+                        <tr><td>Paridade</td><td>Even, Odd ou None</td><td>Adiciona ou não um bit de paridade; a escolha deve ser consistente no barramento.</td></tr>
+                        <tr><td>Stop bits</td><td>1 ou 2 bits</td><td>Marca o fim de cada caractere e deve coincidir com a configuração do escravo.</td></tr>
+                        <tr><td>Modo</td><td>2 fios half-duplex ou 4 fios</td><td>Define como mestre e escravos alternam ou separam transmissão e recepção.</td></tr>
+                        <tr><td>Timeout</td><td>Dependente do escravo e da taxa</td><td>Determina quanto tempo o mestre espera antes de considerar sem resposta.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <details class="detalhes-tecnicos pesquisa-detalhes">
+                <summary>Exemplo de combinações válidas</summary>
+                <dl>
+                    <div><dt>9600 8E1</dt><dd>9600 bps, 8 bits de dados, paridade par e 1 stop bit.</dd></div>
+                    <div><dt>19200 8N1</dt><dd>19200 bps, 8 bits de dados, paridade nenhuma e 1 stop bit.</dd></div>
+                    <div><dt>19200 8O2</dt><dd>19200 bps, 8 bits de dados, paridade ímpar e 2 stop bits.</dd></div>
+                    <div><dt>Prefixos usados por software</dt><dd>“O” significa odd (ímpar), “E” significa even (par) em muitos nomes técnicos, e “N” significa nenhuma paridade.</dd></div>
+                </dl>
+            </details>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Funcionamento lógico</p>
+            <h2>Ciclo completo de uma consulta</h2>
+            <div class="pesquisa-fluxo" aria-label="Ciclo completo de comunicação Modbus RTU">
+                <article>
+                    <span>1</span>
+                    <h3>Solicitação</h3>
+                    <p>O mestre cria o endereço, a função, os dados e o CRC.</p>
+                </article>
+                <p class="pesquisa-seta" aria-hidden="true">→</p>
+                <article>
+                    <span>2</span>
+                    <h3>Silêncio e transmissão</h3>
+                    <p>O barramento fica ocioso e o mestre transmite o quadro.</p>
+                </article>
+                <p class="pesquisa-seta" aria-hidden="true">→</p>
+                <article>
+                    <span>3</span>
+                    <h3>Resposta ou exceção</h3>
+                    <p>O escravo responde normalmente; broadcast não recebe resposta.</p>
+                </article>
+            </div>
+            <div class="lista" style="margin-top: 18px;">
+                <article class="item">
+                    <h3>Endereçamento individual</h3>
+                    <p>Somente o escravo cujo endereço corresponde ao quadro deve processar e responder à solicitação.</p>
+                </article>
+                <article class="item">
+                    <h3>Broadcast</h3>
+                    <p>O endereço 0 envia uma ação a todos os escravos. A ausência de resposta é normal e não deve ser interpretada como falha.</p>
+                </article>
+                <article class="item">
+                    <h3>Timeout e retries</h3>
+                    <p>Após o timeout, o mestre pode repetir a consulta. Retries excessivos aumentam o tráfego e podem atrasar outras escravas.</p>
+                </article>
+                <article class="item">
+                    <h3>Variação de tempo</h3>
+                    <p>O tempo de resposta depende da carga do escravo, da quantidade de dados, da taxa serial e da configuração do mestre.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Exemplo de requisição</p>
+            <h2>Estrutura da função 0x03 — Read Holding Registers</h2>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Campo</th><th>Tamanho</th><th>Conteúdo</th><th>Finalidade</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Slave address</td><td>1 byte</td><td>0x01 a 0xF7</td><td>Seleciona o escravo específico.</td></tr>
+                        <tr><td>Function code</td><td>1 byte</td><td>0x03</td><td>Solicita leitura de holding registers.</td></tr>
+                        <tr><td>Starting address</td><td>2 bytes</td><td>Grandeza BIG-endian</td><td>Primeiro endereço a ser consultado.</td></tr>
+                        <tr><td>Quantity</td><td>2 bytes</td><td>Grandeza BIG-endian</td><td>Quantidade de registros solicitados.</td></tr>
+                        <tr><td>CRC-16</td><td>2 bytes</td><td>Baixo, depois alto</td><td>Verifica integridade da requisição.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pesquisa-exemplo">
+                <article>
+                    <h3>Requisição — campos</h3>
+                    <code>Endereço | Função | Endereço inicial | Quantidade | CRC-16</code>
+                </article>
+                <article>
+                    <h3>Resposta — campos</h3>
+                    <code>Endereço | Função | Nº de bytes | Dados | CRC-16</code>
+                </article>
+            </div>
+            <p class="texto-apoio">Não existe um par hexadecimal universal válido para todo projeto: o endereço do escravo, o endereço inicial e a quantidade devem corresponder ao dispositivo configurado. Consulte a tabela de registradores do fabricante e calcule o CRC para o quadro completo.</p>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Comissionamento</p>
+            <h2>Procedimento recomendado de instalação</h2>
+            <div class="lista">
+                <article class="item">
+                    <h3>1. Preparação elétrica</h3>
+                    <p>Desligue a alimentação quando necessário, identifique A/B/GND, confira polaridade e use cabo apropriado para 120 Ω.</p>
+                </article>
+                <article class="item">
+                    <h3>2. Topologia física</h3>
+                    <p>Monte um barramento linear em daisy-chain, evite stubs longos e observe a terminação nas extremidades.</p>
+                </article>
+                <article class="item">
+                    <h3>3. Parametrização</h3>
+                    <p>Configure baud rate, paridade, stop bits e endereço lógico em cada equipamento. Grave e confirme os valores.</p>
+                </article>
+                <article class="item">
+                    <h3>4. Teste isolado</h3>
+                    <p>Inicie com um escravo, confirme uma leitura conhecida e somente depois adicione os demais dispositivos.</p>
+                </article>
+                <article class="item">
+                    <h3>5. Validação completa</h3>
+                    <p>Teste leitura, escrita segura, broadcast, timeout, reconexão e comportamento em falha de comunicação.</p>
+                </article>
+                <article class="item">
+                    <h3>6. Documentação</h3>
+                    <p>Registre endereço, porta, parâmetros, mapa de memória, tipo de dados, cabos, extensões e responsáveis.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Diagnóstico</p>
+            <h2>Sintomas, causas e verificações</h2>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Sintoma</th><th>Possíveis causas</th><th>Verificação recomendada</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nenhuma resposta</td><td>Alimentação desligada, porta errada, baud rate ou endereço incorreto</td><td>Medir alimentação, confirmar porta e comparar parâmetros do mestre e escravo.</td></tr>
+                        <tr><td>Resposta corrompida</td><td>Emissão fraca, ruído, cabo, polaridade ou paridade incorreta</td><td>Verificar A/B, blindagem, terminação, polarização e integridade elétrica.</td></tr>
+                        <tr><td>CRC inválido</td><td>Ruído, interferência ou quadro incompleto</td><td>Capturar o barramento e comparar CRC calculado e recebido.</td></tr>
+                        <tr><td>Timeout esporádico</td><td>Tempo de resposta insuficiente, carga excessiva ou cabo inadequado</td><td>Aumentar o tempo gradualmente, reduzir polling e registrar latências.</td></tr>
+                        <tr><td>Resposta em todos os escravos</td><td>Endereçamento duplicado ou solicitação broadcast</td><td>Listar todos os endereços configurados e testar um dispositivo por vez.</td></tr>
+                        <tr><td>Valor incorreto</td><td>Offset, escala, sinal ou endianness incorreto</td><td>Conferir registros brutos e a tabela do fabricante antes da conversão.</td></tr>
+                        <tr><td>Erro de exceção</td><td>Função, endereço ou quantidade não suportados</td><td>Interpretar os códigos 01, 02, 03 ou 04 e corrigir a solicitação.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Posicionamento na automação</p>
+            <h2>Onde o Modbus RTU é aplicado</h2>
+            <div class="pesquisa-destaques">
+                <article>
+                    <span>Campo</span>
+                    <h3>Sensores e atuadores</h3>
+                    <p>Medidores, inversores, I/O remotos e outros dispositivos podem fornecer valores ou receber comandos.</p>
+                </article>
+                <article>
+                    <span>Controle</span>
+                    <h3>CLPs e controladores</h3>
+                    <p>O mestre organiza leituras periódicas e pode registrar alarmes, setpoints e estados operacionais.</p>
+                </article>
+                <article>
+                    <span>Supervisão</span>
+                    <h3>HMI e sistemas</h3>
+                    <p>Gateways e supervisórios apresentam dados da rede, historizam valores e permitem comandos autorizados.</p>
+                </article>
+            </div>
+            <p class="texto-apoio">O RTU é adequado ao intercambio serial localizado no campo e no controle. Não é determinístico no sentido estrito de redes industriais síncronas: o ciclo depende do polling do mestre, da quantidade de escravos, dos timeouts e das latências.</p>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Glossário</p>
+            <h2>Termos essenciais da pesquisa</h2>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Termo</th><th>Definição nesta pesquisa</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ADU</td><td>Application Data Unit: quadro completo Modbus, incluindo endereço, PDU e verificação.</td></tr>
+                        <tr><td>PDU</td><td>Protocol Data Unit: código de função e dados da operação solicitada.</td></tr>
+                        <tr><td>Mestre</td><td>Dispositivo que inicia todas as consultas em uma rede mestre-escravo.</td></tr>
+                        <tr><td>Escravo</td><td>Dispositivo identificado por endereço que responde ao mestre quando solicitado.</td></tr>
+                        <tr><td>Polling</td><td>Varredura periódica feita pelo mestre para ler ou verificar os escravos.</td></tr>
+                        <tr><td>Holding Register</td><td>Registro de 16 bits com leitura e escrita conforme a capacidade do dispositivo.</td></tr>
+                        <tr><td>Input Register</td><td>Registro de 16 bits utilizado principalmente para dados de entrada ou medida.</td></tr>
+                        <tr><td>Coil</td><td>Variável de um bit que representa uma saída ou estado comandável.</td></tr>
+                        <tr><td>Discrete Input</td><td>Variável de um bit acessível somente para leitura.</td></tr>
+                        <tr><td>CRC-16</td><td>Mecanismo de detecção de erros por redundância aplicado ao quadro RTU.</td></tr>
+                        <tr><td>LRC</td><td>Longitudinal Redundancy Check usado pelo modo Modbus ASCII.</td></tr>
+                        <tr><td>Endianness</td><td>Ordem dos bytes ou words usada para interpretar dados maiores que 16 bits.</td></tr>
+                        <tr><td>Bias</td><td>Polarização elétrica que mantém um nível lógico definido no barramento ocioso.</td></tr>
+                        <tr><td>Stub</td><td>Derivação curta ou longa que sai do barramento principal; derivações excessivas degradam o sinal.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Modbus ASCII</p>
+            <h2>Diferenças entre RTU e ASCII</h2>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Característica</th><th>Modbus RTU</th><th>Modbus ASCII</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Codificação</td><td>Bytes binários puros</td><td>Bytes convertidos em caracteres ASCII hexadecimais</td></tr>
+                        <tr><td>Início e fim</td><td>Silêncio temporizado t<sub>3,5</sub></td><td>Caractere ':' no início e CR/LF no fim</td></tr>
+                        <tr><td>Detecção de erro</td><td>CRC-16</td><td>LRC</td></tr>
+                        <tr><td>Eficiência</td><td>Maior vazão e mensagens menores</td><td>Menor vazão; mensagem ocupa mais espaço</td></tr>
+                        <tr><td>Uso típico</td><td>Redes industriais com controle e polling</td><td>Interfaces legíveis, diagnóstico e enlaces antigos</td></tr>
+                        <tr><td>Separação entre caracteres</td><td>Máximo de 1,5 tempo de caractere</td><td>Tolerância de até 1 segundo entre caracteres</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Segurança cibernética</p>
+            <h2>Riscos e mitigação</h2>
+            <div class="cartoes">
+                <article class="cartao">
+                    <h3>Sem autenticação nativa</h3>
+                    <p>Qualquer dispositivo capaz de acessar o barramento pode tentar enviar solicitações ou alterar setpoints.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Sem criptografia nativa</h3>
+                    <p>Os dados trafegam em texto pouco protegido. Interfaces físicas expostas podem sofrer espionagem ou interferência.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Controle de acesso físico</h3>
+                    <p>Restrinja portas, gabinetes, interfaces, conectores e manutenções a pessoas autorizadas.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Monitoramento e segmentação</h3>
+                    <p>Use gateways seguros, segmentação de rede, registros de auditoria, firewalls e monitoramento de variações no polling.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Estudo prático</p>
+            <h2>Como decodificar uma leitura de holding registers</h2>
+            <div class="quadro-rtu quadro-estudo" aria-label="Exemplo de campos em uma requisição Modbus RTU">
+                <div><strong>Endereço</strong><span>Escravo 01</span></div>
+                <div><strong>Função</strong><span>03 — Read</span></div>
+                <div><strong>Dados</strong><span>Endereço inicial + quantidade</span></div>
+                <div><strong>CRC-16</strong><span>Verificação</span></div>
+            </div>
+            <div class="lista">
+                <article class="item">
+                    <h3>Passos da requisição</h3>
+                    <p>Identifique o escravo, confirme a função 0x03, informe o endereço inicial e a quantidade de registros solicitados.</p>
+                </article>
+                <article class="item">
+                    <h3>Passos da resposta</h3>
+                    <p>Valide o endereço e a função, confira a quantidade de bytes e decodifique os pares de bytes como registros de 16 bits.</p>
+                </article>
+                <article class="item">
+                    <h3>Validação do CRC</h3>
+                    <p>Calcule o CRC-16 sobre os campos antes do CRC recebido. Compare os dois resultados e rejeite o quadro se houver diferença.</p>
+                </article>
+                <article class="item">
+                    <h3>Conversão do dado</h3>
+                    <p>Verifique a escala, o sinal, o tipo (inteiro ou float) e o endianness informado pelo equipamento.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Operações de rede</p>
+            <h2>Principais códigos de função em uso</h2>
+            <div class="tabela-pesquisa">
+                <table>
+                    <thead>
+                        <tr><th>Código</th><th>Operação</th><th>Solicitação principal</th><th>Resposta esperada</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0x01</td><td>Read Coils</td><td>Endereço inicial e quantidade de coils</td><td>Quantidade de bytes e estados compactados em bits</td></tr>
+                        <tr><td>0x02</td><td>Read Discrete Inputs</td><td>Endereço inicial e quantidade de entradas</td><td>Quantidade de bytes e estados compactados em bits</td></tr>
+                        <tr><td>0x03</td><td>Read Holding Registers</td><td>Endereço inicial e quantidade de registros</td><td>Quantidade de bytes e pares de bytes dos registros</td></tr>
+                        <tr><td>0x04</td><td>Read Input Registers</td><td>Endereço inicial e quantidade de registros</td><td>Quantidade de bytes e pares de bytes dos registros</td></tr>
+                        <tr><td>0x05</td><td>Write Single Coil</td><td>Endereço do coil e valor FF00/0000</td><td>Eco da solicitação, se concluída</td></tr>
+                        <tr><td>0x06</td><td>Write Single Register</td><td>Endereço do registro e valor de 16 bits</td><td>Eco da solicitação, se concluída</td></tr>
+                        <tr><td>0x0F</td><td>Write Multiple Coils</td><td>Endereço inicial, quantidade e bytes de dados</td><td>Endereço inicial e quantidade confirmados</td></tr>
+                        <tr><td>0x10</td><td>Write Multiple Registers</td><td>Endereço inicial, quantidade e dados dos registros</td><td>Endereço inicial e quantidade confirmados</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="texto-apoio">Toda escrita industrial deve ser validada pelo processo: confirme permissões, faixa de operação, estado da máquina e confirmação real do escravo antes de gerar comandos consecutivos.</p>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Planejamento do ciclo</p>
+            <h2>Como dimensionar o polling</h2>
+            <div class="cartoes pesquisa-cartoes">
+                <article class="cartao">
+                    <h3>Tempo máximo estimado</h3>
+                    <p>Some o tempo de solicitação, de resposta e o intervalo entre consultas. Repita o cálculo para cada escravo e considere retries e timeout.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Prioridade dos dados</h3>
+                    <p>Dados críticos devem ser agrupados ou solicitados com maior frequência; registros pouco usados podem entrar em varreduras secundárias.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Volume por consulta</h3>
+                    <p>Solicitar muitos registros pode ser eficiente, mas a resposta maior aumenta o tempo serial e o impacto de uma falha.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Taxa de atualização</h3>
+                    <p>O ciclo real deve ser medido no barramento. A teoria não substitui o tempo observado em timeout, processamento e velocidade da rede.</p>
+                </article>
+            </div>
+            <details class="detalhes-tecnicos pesquisa-detalhes">
+                <summary>Estrutura básica de dimensionamento</summary>
+                <dl>
+                    <div><dt>Tempo de uma consulta</dt><dd>Tempo entre a transmissão do mestre e o recebimento completo da resposta mais o intervalo de enquadramento.</dd></div>
+                    <div><dt>Tempo de ciclo</dt><dd>Soma dos tempos de todas as consultas planejadas, intervalos e eventuais reprocessamentos do mestre.</dd></div>
+                    <div><dt>Margem operacional</dt><dd>Inclua margem para latência do escravo, ocupação do barramento, retransmissões e variações da instalação.</dd></div>
+                    <div><dt>Validação</dt><dd>Comprove a taxa real durante comissionamento e em condição de carga máxima do processo.</dd></div>
+                </dl>
+            </details>
+        </section>
+
+        <section class="secao">
+            <p class="rotulo">Boas práticas</p>
+            <h2>Como projetar uma rede confiável</h2>
+            <div class="cartoes">
+                <article class="cartao">
+                    <h3>Configure antes</h3>
+                    <p>Padronize baud rate, paridade, stop bits e endereço de cada escravo. Equipamentos em parâmetros diferentes não se comunicarão corretamente.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Programe o polling</h3>
+                    <p>Evite solicitações excessivas ao mesmo escravo. Considere o tempo de resposta, o número de dispositivos e a prioridade dos dados.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Verifique o CRC</h3>
+                    <p>O receptor valida o CRC-16 para rejeitar quadros corrompidos. Quadro inválido ou não respondido exige diagnóstico da rede.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Conecte com segurança</h3>
+                    <p>Use blindagem, polarização, terminação e equipotencialização adequadas. Em áreas classificadas, selecione equipamentos certificados.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="nota">
+            <h2>Escopo da pesquisa</h2>
+            <p>Este conteúdo foi organizado a partir da pesquisa sobre redes industriais e Modbus RTU. Os valores devem ser confirmados nas especificações dos equipamentos e nas normas aplicáveis antes da instalação.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>REDES / EM CAMADAS</p>
+        <p>Material introdutório. Consulte as normas e especificações dos fabricantes ao projetar uma rede.</p>
+    </footer>
+</body>
+</html>
